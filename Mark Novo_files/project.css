@@ -183,6 +183,14 @@ a {
   font-size: clamp(1rem, 1.5vw, 1.2rem);
 }
 
+.contact-copy > .contact-intro {
+  margin: 0;
+}
+
+.contact-copy > .contact-intro + .contact-intro {
+  margin-top: 28px;
+}
+
 .contact-copy > p:first-child {
   margin-top: 0;
 }
