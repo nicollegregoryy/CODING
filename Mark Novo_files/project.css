@@ -1,0 +1,127 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #171717;
+  background: #fff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 4vw;
+}
+
+.site-name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link {
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.back-link:hover,
+.project-nav a:hover {
+  text-decoration: underline;
+}
+
+.project {
+  width: min(100%, 1600px);
+  margin: 0 auto;
+  padding: 0 4vw 5rem;
+}
+
+.project-hero {
+  display: block;
+  width: 100%;
+  max-height: 76vh;
+  object-fit: cover;
+}
+
+.project-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  gap: 5vw;
+  align-items: start;
+  padding: clamp(2.5rem, 7vw, 6rem) 0;
+}
+
+.project-title {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.project-description {
+  max-width: 38rem;
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+.project-gallery {
+  display: grid;
+  gap: 1rem;
+}
+
+.project-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: 3rem;
+}
+
+.project-nav a {
+  max-width: 48%;
+  text-decoration: none;
+}
+
+.project-nav-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-nav-title {
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    padding: 1.25rem 5vw;
+  }
+
+  .project {
+    padding: 0 5vw 3rem;
+  }
+
+  .project-intro {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .project-nav {
+    gap: 1rem;
+  }
+}
