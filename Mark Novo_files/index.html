@@ -460,7 +460,7 @@
 
   
     <div class="header-nav-item header-nav-item--collection header-nav-item--active header-nav-item--homepage">
-      <a href="/" data-animation-role="header-element" aria-current="page">
+      <a href="index.html" data-animation-role="header-element" aria-current="page">
         Work
       </a>
     </div>
@@ -471,7 +471,7 @@
 
   
     <div class="header-nav-item header-nav-item--collection">
-      <a href="/contact" data-animation-role="header-element">
+      <a href="contact.html" data-animation-role="header-element">
         Contact
       </a>
     </div>
@@ -547,6 +547,31 @@
   .bottom-bun {
     height: 1px;
   }
+
+  .header-title-nav-wrapper {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .header-nav {
+    display: block !important;
+    position: static;
+  }
+
+  .header-nav-list {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .header-burger {
+    display: none !important;
+  }
+
+  @media (max-width: 700px) {
+    .header-nav-list {
+      gap: 1rem;
+    }
+  }
 </style>
 
 <!-- Burger -->
@@ -613,7 +638,7 @@
 
   
     <div class="header-nav-item header-nav-item--collection header-nav-item--active header-nav-item--homepage">
-      <a href="/" data-animation-role="header-element" aria-current="page">
+      <a href="index.html" data-animation-role="header-element" aria-current="page">
         Work
       </a>
     </div>
@@ -624,7 +649,7 @@
 
   
     <div class="header-nav-item header-nav-item--collection">
-      <a href="/contact" data-animation-role="header-element">
+      <a href="contact.html" data-animation-role="header-element">
         Contact
       </a>
     </div>
@@ -910,7 +935,7 @@
         
           
             <div class="container header-menu-nav-item header-menu-nav-item--collection header-menu-nav-item--active header-menu-nav-item--homepage">
-              <a href="/" aria-current="page">
+              <a href="index.html" aria-current="page">
                 <div class="header-menu-nav-item-content">
                   Work
                 </div>
@@ -924,7 +949,7 @@
         
           
             <div class="container header-menu-nav-item header-menu-nav-item--collection">
-              <a href="/contact">
+              <a href="contact.html">
                 <div class="header-menu-nav-item-content">
                   Contact
                 </div>
