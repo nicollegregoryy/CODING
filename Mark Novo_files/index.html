@@ -34,7 +34,7 @@
 
 
 
-<link rel="stylesheet" type="text/css" href="//assets.squarespace.com/universal/styles-compressed/sign-up-pill-c0069c0c98b63f4f-min.en-US.css">
+
 <style type="text/css">@font-face{font-family:aktiv-grotesk;src:url(https://use.typekit.net/af/855c4b/00000000000000007753ca4f/31/l?subset_id=2&fvd=n4&v=3) format("woff2"),url(https://use.typekit.net/af/855c4b/00000000000000007753ca4f/31/d?subset_id=2&fvd=n4&v=3) format("woff"),url(https://use.typekit.net/af/855c4b/00000000000000007753ca4f/31/a?subset_id=2&fvd=n4&v=3) format("opentype");font-weight:400;font-style:normal;font-stretch:normal;font-display:auto;}@font-face{font-family:aktiv-grotesk;src:url(https://use.typekit.net/af/36c3c6/00000000000000007753ca29/31/l?subset_id=2&fvd=n5&v=3) format("woff2"),url(https://use.typekit.net/af/36c3c6/00000000000000007753ca29/31/d?subset_id=2&fvd=n5&v=3) format("woff"),url(https://use.typekit.net/af/36c3c6/00000000000000007753ca29/31/a?subset_id=2&fvd=n5&v=3) format("opentype");font-weight:500;font-style:normal;font-stretch:normal;font-display:auto;}@font-face{font-family:aktiv-grotesk;src:url(https://use.typekit.net/af/0e4445/00000000000000007753ca37/31/l?subset_id=2&fvd=n7&v=3) format("woff2"),url(https://use.typekit.net/af/0e4445/00000000000000007753ca37/31/d?subset_id=2&fvd=n7&v=3) format("woff"),url(https://use.typekit.net/af/0e4445/00000000000000007753ca37/31/a?subset_id=2&fvd=n7&v=3) format("opentype");font-weight:700;font-style:normal;font-stretch:normal;font-display:auto;}@font-face{font-family:aktiv-grotesk;src:url(https://use.typekit.net/af/7d84d7/00000000000000007753ca28/31/l?subset_id=2&fvd=i4&v=3) format("woff2"),url(https://use.typekit.net/af/7d84d7/00000000000000007753ca28/31/d?subset_id=2&fvd=i4&v=3) format("woff"),url(https://use.typekit.net/af/7d84d7/00000000000000007753ca28/31/a?subset_id=2&fvd=i4&v=3) format("opentype");font-weight:400;font-style:italic;font-stretch:normal;font-display:auto;}@font-face{font-family:aktiv-grotesk;src:url(https://use.typekit.net/af/bf7c1c/00000000000000007753ca27/31/l?subset_id=2&fvd=i7&v=3) format("woff2"),url(https://use.typekit.net/af/bf7c1c/00000000000000007753ca27/31/d?subset_id=2&fvd=i7&v=3) format("woff"),url(https://use.typekit.net/af/bf7c1c/00000000000000007753ca27/31/a?subset_id=2&fvd=i7&v=3) format("opentype");font-weight:700;font-style:italic;font-stretch:normal;font-display:auto;}</style>
 <link rel="stylesheet" type="text/css" href="https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.portfolioList/40b9d53c-f406-4265-9374-c701fa1d4684_263/website.components.portfolioList.styles.css"><link rel="stylesheet" type="text/css" href="https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.socialLinks/41b9a94a-33b7-445d-95fe-b58fd4e41bd6_865/website.components.socialLinks.styles.css"><link rel="stylesheet" type="text/css" href="https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.html/c0da6867-f0e9-43a8-9424-62e719060104_1087/website.components.html.styles.css"><link rel="stylesheet" type="text/css" href="https://static1.squarespace.com/static/versioned-site-css/624b3c6dd142742980614c6d/41/5c5a519771c10ba3470d8101/624b3c6ed142742980614c87/1860/site.css?nocustom=true"><link rel="stylesheet" type="text/css" href="https://static1.squarespace.com/static/vta/5c5a519771c10ba3470d8101/versioned-assets/1796314645933-P1LX388GC1EH9KYPH1IK/static.css">
 <!-- End of Squarespace Headers -->
@@ -1224,12 +1224,12 @@
   display: grid;
   position: relative;
   grid-area: 1/1/-1/-1;
-  grid-template-rows: repeat(4,minmax(24px, auto));
+  grid-template-rows: repeat(2,minmax(24px, auto));
   grid-template-columns:
     minmax(var(--grid-gutter), 1fr)
     repeat(8, minmax(0, var(--cell-max-width)))
     minmax(var(--grid-gutter), 1fr);
-  row-gap: 11.0px;
+  row-gap: 24px;
   column-gap: 11.0px;
   overflow-x: hidden;
   overflow-x: clip;
@@ -1248,7 +1248,7 @@
     --row-height-scaling-factor: 0.0215;
     --container-width: min(var(--sqs-site-max-width, 1500px), calc(100vw - var(--sqs-site-gutter, 4vw) * 2 - var(--inset-padding) ));
 
-    grid-template-rows: repeat(3,minmax(calc(var(--container-width) * var(--row-height-scaling-factor)), auto));
+    grid-template-rows: repeat(2,minmax(24px, auto));
     grid-template-columns:
       minmax(var(--grid-gutter), 1fr)
       repeat(24, minmax(0, var(--cell-max-width)))
@@ -1258,7 +1258,7 @@
 
 
   .fe-block-yui_3_17_2_1_1654615670836_4179 {
-    grid-area: 1/2/3/10;
+    grid-area: 1/2/2/10;
     z-index: 1;
   }
 
@@ -1286,7 +1286,7 @@
   }
 
   .fe-block-yui_3_17_2_1_1654615670836_7930 {
-    grid-area: 3/2/5/10;
+    grid-area: 2/2/3/10;
     z-index: 2;
   }
 
@@ -1300,7 +1300,7 @@
 
   @media (min-width: 768px) {
     .fe-block-yui_3_17_2_1_1654615670836_7930 {
-      grid-area: 3/2/4/26;
+      grid-area: 2/2/3/26;
       z-index: 2;
     }
 
@@ -1424,7 +1424,7 @@
 </div>
 </div></div></div><div class="fe-block fe-block-yui_3_17_2_1_1654615670836_7930"><div class="sqs-block website-component-block sqs-block-website-component sqs-block-html html-block" data-block-css="[&quot;https://definitions.sqspcdn.com/website-component-definition/static-assets/website.components.html/c0da6867-f0e9-43a8-9424-62e719060104_1087/website.components.html.styles.css&quot;]" data-block-type="1337" data-definition-name="website.components.html" data-sqsp-block="text" data-website-component-id="yui_3_17_2_1_1654615670836_7930" id="block-yui_3_17_2_1_1654615670836_7930"><div class="sqs-block-content"><div class="sqs-text-block-container">
   
-  <div class="sqs-html-content" data-sqsp-text-block-content=""><p style="text-align:center;white-space:pre-wrap;" class="">Made with <a href="https://squarespace.com">Squarespace</a></p></div>
+  <div class="sqs-html-content" data-sqsp-text-block-content=""><p class="portfolio-copyright">© 2026 Nicolle Gregory</p></div>
 
 
   
@@ -1465,6 +1465,37 @@
 </section>
 
   
+
+<style id="portfolio-footer-overrides">
+  #footer-sections .page-section {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  #footer-sections .content-wrapper {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  #footer-sections .fe-block-yui_3_17_2_1_1654615670836_4179,
+  #footer-sections .fe-block-yui_3_17_2_1_1654615670836_7930,
+  #footer-sections .fe-block-yui_3_17_2_1_1654615670836_4179 .sqs-block,
+  #footer-sections .fe-block-yui_3_17_2_1_1654615670836_7930 .sqs-block,
+  #footer-sections .fe-block-yui_3_17_2_1_1654615670836_4179 .sqs-block-content,
+  #footer-sections .fe-block-yui_3_17_2_1_1654615670836_7930 .sqs-block-content {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #footer-sections .portfolio-copyright {
+    margin: 0 !important;
+    color: #555 !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.5;
+    text-align: center;
+  }
+</style>
 </footer>
 
       
@@ -1475,4 +1506,4 @@
 
   
 
-<div id="yui3-css-stamp" style="position: absolute !important; visibility: hidden !important"></div><a class="_ef6QfKxka4dKktZ" href="https://www.squarespace.com/templates/novo-fluid-demo" data-test="sign-up-pill"><img src="//assets.squarespace.com/universal/images-v6/damask/logo-light.svg" alt="Squarespace" class="HhNlVLMX6QACxaA2 mXWI3SOk1h0bvNDF"><span class="zV97EhEPJ2IMVOsg"><span class="OreVgIAACEo2Ed7M" data-test="sign-up-pill-title">Create A Site Like This</span><span class="RujBShCikX8F2YoC">Free trial. Instant access.</span></span></a><div id="shimeji-workArea" style="position: fixed; background: transparent; z-index: 2147483643; width: 100vw; height: 100vh; left: 0px; top: 0px; transform: translate(0px, 0px); pointer-events: none;"></div><div id="87ed3429-a598-42fc-8928-fa7a26dfff41" style="z-index: 2147483647 !important; display: block !important;"></div></body></html>
+<div id="yui3-css-stamp" style="position: absolute !important; visibility: hidden !important"></div><div id="shimeji-workArea" style="position: fixed; background: transparent; z-index: 2147483643; width: 100vw; height: 100vh; left: 0px; top: 0px; transform: translate(0px, 0px); pointer-events: none;"></div><div id="87ed3429-a598-42fc-8928-fa7a26dfff41" style="z-index: 2147483647 !important; display: block !important;"></div></body></html>

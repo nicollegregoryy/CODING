@@ -93,7 +93,7 @@ a {
 .project {
   width: min(100%, 1600px);
   margin: 0 auto;
-  padding: 0 4vw 5rem;
+  padding: 0 4vw 1.5rem;
 }
 
 .project-hero {
@@ -206,10 +206,51 @@ a {
   font-size: clamp(1.25rem, 2.5vw, 2rem);
 }
 
+.portfolio-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 1.5rem 5vw;
+  font-family: inherit;
+}
+
+.portfolio-footer-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.portfolio-footer .portfolio-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  color: #000;
+}
+
+.portfolio-footer .portfolio-social-link svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.portfolio-copyright {
+  margin: 0;
+  color: #555;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .contact-page {
   width: min(100%, 1600px);
   margin: 0 auto;
-  padding: 4rem 6vw 6rem;
+  padding: 4rem 6vw 1.5rem;
 }
 
 .contact-rotation {
@@ -342,7 +383,7 @@ a {
   }
 
   .project {
-    padding: 0 5vw 3rem;
+    padding: 0 5vw 1rem;
   }
 
   .project-intro {
@@ -359,7 +400,7 @@ a {
   }
 
   .contact-page {
-    padding: 2rem 5vw 4rem;
+    padding: 2rem 5vw 1rem;
   }
 
   .contact-rotation {
