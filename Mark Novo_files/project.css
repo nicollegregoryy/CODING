@@ -56,7 +56,7 @@ a {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 3vw, 2.5rem);
+  gap: 24px;
 }
 
 .site-nav a {
@@ -64,10 +64,30 @@ a {
   text-decoration: none;
 }
 
-.site-nav a:hover,
+.site-nav > a:not(.portfolio-social-link):hover,
 .project-nav a:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.site-nav .portfolio-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  color: #000;
+}
+
+.site-nav .portfolio-social-link svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.portfolio-social-link:hover {
+  text-decoration: none;
 }
 
 .project {
@@ -264,12 +284,15 @@ a {
 
 @media (max-width: 700px) {
   .site-header {
+    flex-wrap: wrap;
     padding: 1.5rem 5vw;
     gap: 1rem;
   }
 
   .site-nav {
-    gap: 1rem;
+    flex: 0 0 100%;
+    justify-content: flex-end;
+    gap: 16px;
   }
 
   .project {
