@@ -151,6 +151,7 @@ a {
   grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
   gap: 6vw;
   align-items: start;
+  margin-top: clamp(5rem, 13vw, 11rem);
 }
 
 .contact-rotation-heading {
@@ -183,7 +184,7 @@ a {
 }
 
 .contact-content {
-  padding-top: clamp(5rem, 13vw, 11rem);
+  padding-top: 0;
 }
 
 .contact-eyebrow {
@@ -267,13 +268,10 @@ a {
     padding: 2rem 5vw 4rem;
   }
 
-  .contact-content {
-    padding-top: 4rem;
-  }
-
   .contact-rotation {
     grid-template-columns: 1fr;
     gap: 2rem;
+    margin-top: 4rem;
   }
 
   .contact-eyebrow {
