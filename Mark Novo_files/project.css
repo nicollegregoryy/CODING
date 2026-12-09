@@ -207,6 +207,27 @@ a {
   line-height: 1.15;
 }
 
+.contact-page .contact-expertise .contact-discipline {
+  display: inline-block;
+  transform-origin: left center;
+  transition: color 220ms ease, transform 220ms ease;
+}
+
+.contact-page .contact-expertise .contact-discipline:hover {
+  color: #BD44A6;
+  transform: scale(1.035);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-page .contact-expertise .contact-discipline {
+    transition: none;
+  }
+
+  .contact-page .contact-expertise .contact-discipline:hover {
+    transform: none;
+  }
+}
+
 .contact-copy {
   max-width: 40rem;
   font-size: clamp(1rem, 1.5vw, 1.2rem);
