@@ -146,12 +146,40 @@ a {
   padding: 4rem 6vw 6rem;
 }
 
-.contact-hero {
+.contact-rotation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+  gap: 6vw;
+  align-items: start;
+}
+
+.contact-rotation-heading {
+  margin: 0;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.contact-rotation-copy > p {
+  margin: 1.5rem 0 1rem;
+}
+
+.contact-rotation-link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contact-rotation-link span {
+  margin-left: 0.25em;
+  font-size: 0.75em;
+}
+
+.contact-rotation-player {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  height: 450px;
+  border: 0;
 }
 
 .contact-content {
@@ -241,6 +269,11 @@ a {
 
   .contact-content {
     padding-top: 4rem;
+  }
+
+  .contact-rotation {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
   .contact-eyebrow {
