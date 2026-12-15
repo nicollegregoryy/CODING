@@ -182,6 +182,54 @@ a {
   object-position: center;
 }
 
+.type-shit-project .type-shit-intro {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: start;
+  padding: clamp(3rem, 8vw, 7rem) 0;
+  color: #000;
+}
+
+.type-shit-project .type-shit-title {
+  max-width: 100%;
+  margin: 0 0 1.75rem;
+  font-family: "Special Gothic Expanded One", aktiv-grotesk, sans-serif;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 0.88;
+}
+
+.type-shit-project .type-shit-meta,
+.type-shit-project .type-shit-description {
+  margin: 0;
+  font-size: clamp(0.85rem, 1.275vw, 1.0625rem);
+}
+
+.type-shit-project .type-shit-meta + .type-shit-meta {
+  margin-top: 1rem;
+}
+
+.type-shit-project .type-shit-description {
+  margin-top: 1.5rem;
+}
+
+.type-shit-project .type-shit-image {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  margin: 0;
+  padding: 0;
+  align-self: start;
+}
+
+.type-shit-project .type-shit-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .project-nav {
   display: flex;
   justify-content: space-between;
@@ -392,6 +440,10 @@ a {
   }
 
   .bien-picante-project .bien-picante-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .type-shit-project .type-shit-intro {
     grid-template-columns: minmax(0, 1fr);
   }
 
