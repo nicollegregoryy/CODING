@@ -166,6 +166,40 @@ a {
   margin-top: 1.5rem;
 }
 
+.light-your-path-project .light-your-path-intro {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: start;
+  padding: clamp(3rem, 8vw, 7rem) 0;
+  color: #000;
+}
+
+.light-your-path-title {
+  margin: 0 0 1.75rem;
+  font-family: "Inter", aktiv-grotesk, sans-serif;
+  font-size: clamp(3.5rem, 6vw, 6rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.light-your-path-meta,
+.light-your-path-description {
+  margin: 0;
+  font-size: clamp(0.85rem, 1.275vw, 1.0625rem);
+}
+
+.light-your-path-meta + .light-your-path-meta {
+  margin-top: 1rem;
+}
+
+.light-your-path-description {
+  max-width: 38rem;
+  align-self: start;
+}
+
 .bien-picante-image {
   width: 100%;
   aspect-ratio: 2 / 3;
@@ -492,6 +526,14 @@ a {
 
   .type-shit-project .type-shit-intro {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .light-your-path-project .light-your-path-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .light-your-path-title {
+    margin-bottom: 1.25rem;
   }
 
   .project-nav {
