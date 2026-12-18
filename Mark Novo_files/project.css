@@ -607,3 +607,183 @@ a {
     gap: 2rem;
   }
 }
+
+.rush-project .rush-hero {
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
+.rush-project .rush-intro {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(3rem, 8vw, 7rem) 0;
+  color: #000;
+}
+
+.rush-project .rush-title {
+  margin: 0 0 1.75rem;
+  font-family: Inter, aktiv-grotesk, sans-serif;
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 0.9;
+}
+
+.rush-project .rush-meta,
+.rush-project .rush-description {
+  margin: 0;
+  font-size: clamp(0.85rem, 1.275vw, 1.0625rem);
+}
+
+.rush-project .rush-meta + .rush-meta {
+  margin-top: 1rem;
+}
+
+.rush-project .rush-description {
+  margin-top: 1.5rem;
+}
+
+.rush-project .rush-poster {
+  width: 100%;
+  margin: 0;
+  align-self: start;
+}
+
+.rush-project .rush-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rush-project .rush-film-sequence {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  align-items: center;
+  margin-top: clamp(2rem, 6vw, 5rem);
+  overflow: clip;
+  background: #000;
+}
+
+.rush-project .rush-film-grid {
+  display: grid;
+  width: 100%;
+  grid-area: 1 / 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  background: #000;
+}
+
+.rush-project .rush-film-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2880 / 1422;
+  object-fit: cover;
+  opacity: 1;
+}
+
+.rush-project .rush-film-tagline {
+  position: sticky;
+  top: 50vh;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  height: 0;
+  grid-area: 1 / 1;
+  align-self: start;
+  place-items: center;
+  margin: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+  text-align: center;
+}
+
+.rush-project .rush-film-tagline span {
+  max-width: 48rem;
+  padding: 1rem 1.25rem;
+  background: rgba(0, 0, 0, 0.58);
+  color: #fff;
+  font-size: clamp(1.25rem, 3vw, 2.75rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  opacity: 1;
+}
+
+.rush-project .rush-film-sequence.is-animated .rush-film-grid img,
+.rush-project .rush-film-sequence.is-animated .rush-film-tagline span {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.rush-project .rush-film-sequence.is-animated .rush-film-grid img.is-visible,
+.rush-project .rush-film-sequence.is-animated .rush-film-tagline.is-visible span {
+  opacity: 1;
+}
+
+.rush-project .rush-watch {
+  padding: clamp(3rem, 8vw, 7rem) 0 0;
+  text-align: center;
+}
+
+.rush-project .rush-watch h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 500;
+}
+
+.rush-project .rush-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.rush-project .rush-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.rush-project .rush-video-fallback {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+}
+
+.rush-project .rush-video-fallback a:hover {
+  color: #7548bd;
+}
+
+@media (max-width: 700px) {
+  .rush-project .rush-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rush-project .rush-title {
+    font-size: clamp(3rem, 14vw, 5rem);
+  }
+
+  .rush-project .rush-poster {
+    width: min(100%, 32rem);
+    justify-self: center;
+  }
+
+  .rush-project .rush-film-tagline span {
+    max-width: 90%;
+    padding: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rush-project .rush-film-sequence.is-animated .rush-film-grid img,
+  .rush-project .rush-film-sequence.is-animated .rush-film-tagline span {
+    opacity: 1;
+    transition: none;
+  }
+}
