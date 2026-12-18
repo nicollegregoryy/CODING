@@ -201,6 +201,53 @@ a {
   align-self: start;
 }
 
+.light-your-path-project .light-your-path-poster-gallery {
+  width: 75%;
+  margin: clamp(3rem, 7vw, 6rem) auto;
+}
+
+.light-your-path-project .light-your-path-poster-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.35rem, 1.125vw, 0.875rem);
+}
+
+.light-your-path-project .light-your-path-poster {
+  aspect-ratio: 1799 / 2546;
+  opacity: 1;
+}
+
+.light-your-path-project .light-your-path-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.light-your-path-project .light-your-path-poster-gallery.is-animated .light-your-path-poster {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.light-your-path-project .light-your-path-poster-gallery.is-animated .light-your-path-poster.is-visible {
+  opacity: 1;
+}
+
+.light-your-path-project .light-your-path-poster-gallery.is-animated .light-your-path-poster:nth-child(3n + 2) {
+  transition-delay: 150ms;
+}
+
+.light-your-path-project .light-your-path-poster-gallery.is-animated .light-your-path-poster:nth-child(3n) {
+  transition-delay: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light-your-path-project .light-your-path-poster-gallery.is-animated .light-your-path-poster {
+    opacity: 1;
+    transition: none;
+  }
+}
+
 .bien-picante-image {
   width: 100%;
   aspect-ratio: 2 / 3;
@@ -531,6 +578,10 @@ a {
 
   .light-your-path-project .light-your-path-intro {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .light-your-path-project .light-your-path-poster-gallery {
+    width: 100%;
   }
 
   .project-nav {
