@@ -175,7 +175,7 @@ a {
 }
 
 .light-your-path-title {
-  margin: 0 0 1.75rem;
+  margin: 0;
   font-family: "Inter", aktiv-grotesk, sans-serif;
   font-size: clamp(3.5rem, 6vw, 6rem);
   font-weight: 700;
@@ -197,6 +197,7 @@ a {
 
 .light-your-path-description {
   max-width: 38rem;
+  margin-top: 1.5rem;
   align-self: start;
 }
 
@@ -530,10 +531,6 @@ a {
 
   .light-your-path-project .light-your-path-intro {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .light-your-path-title {
-    margin-bottom: 1.25rem;
   }
 
   .project-nav {
