@@ -1213,18 +1213,12 @@ a {
   }
 }
 
-.building-home-project .building-home-hero,
-.building-home-project .building-chapter-hero {
+.building-home-project .building-home-hero {
   display: block;
   height: auto;
   max-height: none;
   aspect-ratio: auto;
   object-fit: initial;
-}
-
-.building-home-project .building-chapter-hero {
-  width: 76%;
-  margin-inline: auto;
 }
 
 .building-home-project .building-home-intro {
@@ -1278,12 +1272,11 @@ a {
 .building-home-project .building-home-gallery {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(4.5rem, 6vw, 6rem);
+  gap: clamp(2.5rem, 4vw, 3.75rem);
 }
 
 .building-home-project .building-chapter {
-  display: grid;
-  gap: clamp(2.5rem, 4vw, 3.75rem);
+  display: block;
 }
 
 .building-home-project .building-chapter-collage {
@@ -1308,6 +1301,44 @@ a {
   align-content: center;
 }
 
+.building-home-project .building-chapter-collage.is-enhanced img {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 550ms ease, transform 550ms ease;
+}
+
+.building-home-project .building-chapter-collage.is-enhanced > .building-chapter-cover {
+  transition-delay: 0ms;
+}
+
+.building-home-project .building-chapter-collage.is-enhanced .building-chapter-spreads img:first-child {
+  transition-delay: 150ms;
+}
+
+.building-home-project .building-chapter-collage.is-enhanced .building-chapter-spreads img:last-child {
+  transition-delay: 300ms;
+}
+
+.building-home-project .building-chapter-collage.is-enhanced.is-visible img {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.building-home-project .building-home-closing-image {
+  display: block;
+  width: min(78%, 1100px);
+  height: auto;
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .building-home-project .building-chapter-collage.is-enhanced img {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 @media (max-width: 700px) {
   .building-home-project .building-home-intro {
     grid-template-columns: minmax(0, 1fr);
@@ -1324,16 +1355,16 @@ a {
   }
 
   .building-home-project .building-home-gallery {
-    gap: 4.5rem;
-  }
-
-  .building-home-project .building-chapter {
     gap: 2.5rem;
   }
 
   .building-home-project .building-chapter-collage {
     width: 100%;
     gap: 14px;
+  }
+
+  .building-home-project .building-home-closing-image {
+    width: 100%;
   }
 
   .building-home-project .building-chapter-spreads {
@@ -1422,10 +1453,6 @@ a {
 }
 
 @media (max-width: 700px) {
-  .building-home-project .building-chapter-hero {
-    width: 100%;
-  }
-
   .bien-picante-project .project-gallery > img,
   .type-shit-project .project-gallery > img,
   .light-your-path-project .project-gallery > img,
