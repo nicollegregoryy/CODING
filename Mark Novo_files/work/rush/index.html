@@ -39,29 +39,33 @@
         <img src="../../../RUSH%20film/rushmainposter1copy.png" alt="RUSH short film poster">
       </figure>
     </section>
-    <section class="rush-film-sequence" aria-label="RUSH cinematic film stills">
-      <p class="rush-film-tagline"><span>“In a city that never sleeps, how do you find a moment to breathe?”</span></p>
-      <div class="rush-film-grid">
-        <img src="../../../RUSH%20film/screen%201.png" alt="RUSH film still 1" loading="lazy" decoding="async">
-        <img src="../../../RUSH%20film/screen%202.png" alt="RUSH film still 2" loading="lazy" decoding="async">
-        <img src="../../../RUSH%20film/screen%203.png" alt="RUSH film still 3" loading="lazy" decoding="async">
-        <img src="../../../RUSH%20film/screen%204.png" alt="RUSH film still 4" loading="lazy" decoding="async">
-        <img src="../../../RUSH%20film/screen%205.png" alt="RUSH film still 5" loading="lazy" decoding="async">
-        <img src="../../../RUSH%20film/screen%206.png" alt="RUSH film still 6" loading="lazy" decoding="async">
-        <img src="../../../RUSH%20film/screen%207.png" alt="RUSH film still 7" loading="lazy" decoding="async">
-        <img src="../../../RUSH%20film/screen%208.png" alt="RUSH film still 8" loading="lazy" decoding="async">
-        <img src="../../../RUSH%20film/screen%209.png" alt="RUSH film still 9" loading="lazy" decoding="async">
-        <img src="../../../RUSH%20film/screen%2010.png" alt="RUSH film still 10" loading="lazy" decoding="async">
-        <img src="../../../RUSH%20film/screen%2011.png" alt="RUSH film still 11" loading="lazy" decoding="async">
-        <img src="../../../RUSH%20film/screen%2012.png" alt="RUSH film still 12" loading="lazy" decoding="async">
+    <section class="rush-cinematic-section" aria-label="RUSH cinematic film stills">
+      <div class="rush-cinematic-sticky">
+        <div class="rush-cinematic-canvas">
+          <img class="rush-still rush-still--01" src="../../../RUSH%20film/screen%201.png" alt="RUSH film still 1" width="2880" height="1422" loading="lazy" decoding="async">
+          <img class="rush-still rush-still--02" src="../../../RUSH%20film/screen%202.png" alt="RUSH film still 2" width="2880" height="1422" loading="lazy" decoding="async">
+          <img class="rush-still rush-still--03" src="../../../RUSH%20film/screen%203.png" alt="RUSH film still 3" width="2880" height="1422" loading="lazy" decoding="async">
+          <img class="rush-still rush-still--04" src="../../../RUSH%20film/screen%204.png" alt="RUSH film still 4" width="2880" height="1422" loading="lazy" decoding="async">
+          <img class="rush-still rush-still--05" src="../../../RUSH%20film/screen%205.png" alt="RUSH film still 5" width="2880" height="1422" loading="lazy" decoding="async">
+          <img class="rush-still rush-still--06" src="../../../RUSH%20film/screen%206.png" alt="RUSH film still 6" width="2880" height="1422" loading="lazy" decoding="async">
+          <img class="rush-still rush-still--07" src="../../../RUSH%20film/screen%207.png" alt="RUSH film still 7" width="2880" height="1422" loading="lazy" decoding="async">
+          <img class="rush-still rush-still--08" src="../../../RUSH%20film/screen%208.png" alt="RUSH film still 8" width="2880" height="1422" loading="lazy" decoding="async">
+          <img class="rush-still rush-still--09" src="../../../RUSH%20film/screen%209.png" alt="RUSH film still 9" width="2880" height="1422" loading="lazy" decoding="async">
+          <img class="rush-still rush-still--10" src="../../../RUSH%20film/screen%2010.png" alt="RUSH film still 10" width="2880" height="1422" loading="lazy" decoding="async">
+          <img class="rush-still rush-still--11" src="../../../RUSH%20film/screen%2011.png" alt="RUSH film still 11" width="2880" height="1422" loading="lazy" decoding="async">
+          <img class="rush-still rush-still--12" src="../../../RUSH%20film/screen%2012.png" alt="RUSH film still 12" width="2880" height="1422" loading="lazy" decoding="async">
+        </div>
       </div>
     </section>
     <section class="rush-watch" aria-labelledby="rush-watch-title">
       <h2 id="rush-watch-title">Watch the film :)</h2>
       <div class="rush-video">
-        <iframe src="https://www.youtube-nocookie.com/embed/M7ZhU-sPm6A" title="Watch RUSH short film on YouTube" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <img class="rush-video-thumbnail" src="https://img.youtube.com/vi/M7ZhU-sPm6A/maxresdefault.jpg" data-fallback-src="https://img.youtube.com/vi/M7ZhU-sPm6A/hqdefault.jpg" alt="" loading="lazy">
+        <button class="rush-video-play" type="button" aria-label="Play RUSH film">
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17 11.5v25l20-12.5z"/></svg>
+        </button>
       </div>
-      <p class="rush-video-fallback">Having trouble with the player? <a href="https://www.youtube.com/watch?v=M7ZhU-sPm6A" target="_blank" rel="noopener noreferrer">Watch the film directly on YouTube.</a></p>
+      <p class="rush-video-fallback"><a href="https://www.youtube.com/watch?v=M7ZhU-sPm6A" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
     </section>
     <nav class="project-nav" aria-label="Project navigation">
       <a href="../light-your-path/index.html"><span class="project-nav-label">Previous project</span><span class="project-nav-title">&larr; Light Your Path</span></a>
@@ -81,35 +85,69 @@
   </footer>
   <script>
     (() => {
-      const sequence = document.querySelector(".rush-film-sequence");
-      if (!sequence || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      const tagline = sequence.querySelector(".rush-film-tagline");
-      const stills = Array.from(sequence.querySelectorAll(".rush-film-grid img"));
-      const revealOrder = [6, 0, 9, 3, 11, 1, 7, 4, 10, 2, 8, 5];
+      const section = document.querySelector(".rush-cinematic-section");
+      const playButton = document.querySelector(".rush-video-play");
       let frameRequested = false;
 
-      sequence.classList.add("is-animated");
+      if (section && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const stills = Array.from(section.querySelectorAll(".rush-still"));
+        const revealOrder = [6, 0, 9, 3, 11, 1, 7, 4, 10, 2, 8, 5];
+        section.classList.add("is-enhanced");
 
-      const updateReveal = () => {
-        frameRequested = false;
-        const bounds = sequence.getBoundingClientRect();
-        const progress = Math.max(0, Math.min(1, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)));
+        const updateReveal = () => {
+          frameRequested = false;
+          const sectionTop = window.scrollY + section.getBoundingClientRect().top;
+          const scrollRange = section.offsetHeight - window.innerHeight;
+          const progress = scrollRange <= 0
+            ? 1
+            : Math.max(0, Math.min(1, (window.scrollY - sectionTop) / scrollRange));
+          const revealedCount = Math.min(revealOrder.length, Math.floor(progress / 0.88 * revealOrder.length));
 
-        tagline.classList.toggle("is-visible", progress >= 0.02);
-        const revealedCount = Math.min(revealOrder.length, Math.max(0, Math.floor((progress - 0.12) / 0.88 * revealOrder.length)));
-        revealOrder.slice(0, revealedCount).forEach((index) => stills[index].classList.add("is-visible"));
-      };
+          revealOrder.slice(0, revealedCount).forEach((index) => stills[index].classList.add("is-visible"));
+        };
 
-      const requestRevealUpdate = () => {
-        if (frameRequested) return;
-        frameRequested = true;
-        window.requestAnimationFrame(updateReveal);
-      };
+        const requestRevealUpdate = () => {
+          if (frameRequested) return;
+          frameRequested = true;
+          window.requestAnimationFrame(updateReveal);
+        };
 
-      window.addEventListener("scroll", requestRevealUpdate, { passive: true });
-      window.addEventListener("resize", requestRevealUpdate);
-      updateReveal();
+        window.addEventListener("scroll", requestRevealUpdate, { passive: true });
+        window.addEventListener("resize", requestRevealUpdate);
+        updateReveal();
+      }
+
+      const video = playButton?.closest(".rush-video");
+      const thumbnail = video?.querySelector(".rush-video-thumbnail");
+
+      if (thumbnail) {
+        const useFallbackThumbnail = () => {
+          const fallback = thumbnail.dataset.fallbackSrc;
+          if (!fallback) return;
+          thumbnail.dataset.fallbackSrc = "";
+          thumbnail.src = fallback;
+        };
+        thumbnail.addEventListener("error", useFallbackThumbnail, { once: true });
+        if (thumbnail.complete && thumbnail.naturalWidth === 0) useFallbackThumbnail();
+      }
+
+      if (playButton && video) {
+        playButton.addEventListener("click", () => {
+          const videoId = "M7ZhU-sPm6A";
+          const iframe = document.createElement("iframe");
+          const parameters = new URLSearchParams({
+            autoplay: "1",
+            controls: "1",
+            playsinline: "1",
+            origin: window.location.origin
+          });
+          iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?${parameters}`;
+          iframe.title = "Watch RUSH short film";
+          iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          video.replaceChildren(iframe);
+        });
+      }
     })();
   </script>
 </body>

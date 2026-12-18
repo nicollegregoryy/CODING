@@ -57,10 +57,34 @@
       }
     </style><meta name="shimejiBrowserExtensionId" content="gohjpllcolmccldfdggmamodembldgpc" data-version="2.0.5"><style id="rush-final-project-centering">
 @media (min-width: 768px) {
-  #gridThumbs > .grid-item:last-child:nth-child(odd) {
+      #gridThumbs > .grid-item.rush-grid-item:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     justify-self: center;
-    width: calc((100% - var(--portfolio-horizontal-gutter)) / 2);
+        width: 65%;
+        height: auto;
+        padding-bottom: 0;
+      }
+
+      #gridThumbs > .grid-item.rush-grid-item:last-child:nth-child(odd) .grid-image {
+        height: 0;
+        padding-bottom: 56.25%;
+      }
+
+      #gridThumbs > .grid-item.rush-grid-item:last-child:nth-child(odd) .portfolio-text {
+        inset: 0;
+        width: auto;
+        height: auto;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      #gridThumbs > .grid-item.rush-grid-item:last-child:nth-child(odd) .portfolio-title {
+        width: 100%;
+        margin: 0;
+        text-align: center;
   }
 }
 </style>
@@ -1111,7 +1135,7 @@
         </div>
       </a>
 
-      <a class="grid-item" href="work/rush/index.html">
+      <a class="grid-item rush-grid-item" href="work/rush/index.html">
         <div class="grid-image">
           <div class="grid-image-inner-wrapper">
             <img data-src="../RUSH%20film/cover.png" data-image="../RUSH%20film/cover.png" data-image-dimensions="2880x1422" data-image-focal-point="0.5,0.5" alt="RUSH" data-load="false" elementtiming="nbf-portfolio-grid-overlay" src="../RUSH%20film/cover.png" width="2880" height="1422" sizes="(max-width: 767px) 100vw, 50vw" style="display:block;object-position: 50% 50%" srcset="../RUSH%20film/cover.png 2880w" decoding="auto" data-loader="sqs" data-image-component="1.0.1">

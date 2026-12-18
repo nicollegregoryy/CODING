@@ -657,72 +657,61 @@ a {
   height: auto;
 }
 
-.rush-project .rush-film-sequence {
+.rush-project .rush-cinematic-section {
   position: relative;
-  display: grid;
-  min-height: 100vh;
-  align-items: center;
-  margin-top: clamp(2rem, 6vw, 5rem);
-  overflow: clip;
-  background: #000;
+  width: 100vw;
+  height: 250vh;
+  margin-left: calc(50% - 50vw);
+  background: linear-gradient(to bottom, #fff 0%, #080808 12%, #080808 88%, #fff 100%);
 }
 
-.rush-project .rush-film-grid {
-  display: grid;
-  width: 100%;
-  grid-area: 1 / 1;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
-  background: #000;
-}
-
-.rush-project .rush-film-grid img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2880 / 1422;
-  object-fit: cover;
-  opacity: 1;
-}
-
-.rush-project .rush-film-tagline {
+.rush-project .rush-cinematic-sticky {
   position: sticky;
-  top: 50vh;
-  z-index: 1;
+  top: 0;
   display: grid;
   width: 100%;
-  height: 0;
-  grid-area: 1 / 1;
-  align-self: start;
+  height: 100vh;
   place-items: center;
-  margin: 0;
-  transform: translateY(-50%);
-  pointer-events: none;
-  text-align: center;
 }
 
-.rush-project .rush-film-tagline span {
-  max-width: 48rem;
-  padding: 1rem 1.25rem;
-  background: rgba(0, 0, 0, 0.58);
-  color: #fff;
-  font-size: clamp(1.25rem, 3vw, 2.75rem);
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  line-height: 1.25;
+.rush-project .rush-cinematic-canvas {
+  position: relative;
+  width: min(100vw, 177.7778vh, 1600px);
+  aspect-ratio: 16 / 9;
+}
+
+.rush-project .rush-still {
+  position: absolute;
+  display: block;
+  height: auto;
+  max-width: none;
   opacity: 1;
+  object-fit: contain;
+  transform: none;
 }
 
-.rush-project .rush-film-sequence.is-animated .rush-film-grid img,
-.rush-project .rush-film-sequence.is-animated .rush-film-tagline span {
+.rush-project .rush-still--01 { top: 8%; left: 4%; width: 18%; }
+.rush-project .rush-still--02 { top: 4%; left: 34%; width: 20%; }
+.rush-project .rush-still--03 { top: 9%; left: 74%; width: 17%; }
+.rush-project .rush-still--04 { top: 31%; left: 17%; width: 15%; }
+.rush-project .rush-still--05 { top: 29%; left: 52%; width: 19%; }
+.rush-project .rush-still--06 { top: 37%; left: 81%; width: 14%; }
+.rush-project .rush-still--07 { top: 65%; left: 5%; width: 18%; }
+.rush-project .rush-still--08 { top: 56%; left: 35%; width: 16%; }
+.rush-project .rush-still--09 { top: 57%; left: 62%; width: 16%; }
+.rush-project .rush-still--10 { top: 82%; left: 16%; width: 13%; }
+.rush-project .rush-still--11 { top: 78%; left: 43%; width: 20%; }
+.rush-project .rush-still--12 { top: 75%; left: 80%; width: 15%; }
+
+.rush-project .rush-cinematic-section.is-enhanced .rush-still {
   opacity: 0;
-  transition: opacity 600ms ease;
+  transform: translateY(12px);
+  transition: opacity 650ms ease, transform 650ms ease;
 }
 
-.rush-project .rush-film-sequence.is-animated .rush-film-grid img.is-visible,
-.rush-project .rush-film-sequence.is-animated .rush-film-tagline.is-visible span {
+.rush-project .rush-cinematic-section.is-enhanced .rush-still.is-visible {
   opacity: 1;
+  transform: translateY(0);
 }
 
 .rush-project .rush-watch {
@@ -741,6 +730,49 @@ a {
   width: 100%;
   aspect-ratio: 16 / 9;
   background: #000;
+}
+
+.rush-project .rush-video-thumbnail {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rush-project .rush-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: clamp(3.5rem, 6vw, 5rem);
+  height: clamp(3.5rem, 6vw, 5rem);
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: background-color 180ms ease;
+}
+
+.rush-project .rush-video-play:hover {
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.rush-project .rush-video-play:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.rush-project .rush-video-play svg {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  margin-left: 0.2rem;
 }
 
 .rush-project .rush-video iframe {
@@ -774,16 +806,43 @@ a {
     justify-self: center;
   }
 
-  .rush-project .rush-film-tagline span {
-    max-width: 90%;
-    padding: 0.75rem;
+  .rush-project .rush-cinematic-section {
+    height: 210vh;
   }
+
+  .rush-project .rush-cinematic-sticky {
+    position: relative;
+    height: 210vh;
+  }
+
+  .rush-project .rush-cinematic-canvas {
+    width: 100vw;
+    height: 210vh;
+    aspect-ratio: auto;
+  }
+
+  .rush-project .rush-still--01 { top: 2%; left: 3%; width: 45%; }
+  .rush-project .rush-still--02 { top: 9%; left: 51%; width: 44%; }
+  .rush-project .rush-still--03 { top: 18%; left: 22%; width: 54%; }
+  .rush-project .rush-still--04 { top: 27%; left: 1%; width: 46%; }
+  .rush-project .rush-still--05 { top: 36%; left: 52%; width: 44%; }
+  .rush-project .rush-still--06 { top: 45%; left: 24%; width: 52%; }
+  .rush-project .rush-still--07 { top: 54%; left: 3%; width: 46%; }
+  .rush-project .rush-still--08 { top: 63%; left: 51%; width: 45%; }
+  .rush-project .rush-still--09 { top: 72%; left: 22%; width: 55%; }
+  .rush-project .rush-still--10 { top: 81%; left: 1%; width: 47%; }
+  .rush-project .rush-still--11 { top: 89%; left: 52%; width: 44%; }
+  .rush-project .rush-still--12 { top: 94.5%; left: 24%; width: 48%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rush-project .rush-film-sequence.is-animated .rush-film-grid img,
-  .rush-project .rush-film-sequence.is-animated .rush-film-tagline span {
+  .rush-project .rush-cinematic-section.is-enhanced .rush-still {
     opacity: 1;
+    transition: none;
+    transform: none;
+  }
+
+  .rush-project .rush-video-play {
     transition: none;
   }
 }
