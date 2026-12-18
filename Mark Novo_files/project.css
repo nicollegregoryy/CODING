@@ -1216,11 +1216,15 @@ a {
 .building-home-project .building-home-hero,
 .building-home-project .building-chapter-hero {
   display: block;
-  width: 100%;
   height: auto;
   max-height: none;
   aspect-ratio: auto;
   object-fit: initial;
+}
+
+.building-home-project .building-chapter-hero {
+  width: 76%;
+  margin-inline: auto;
 }
 
 .building-home-project .building-home-intro {
@@ -1262,6 +1266,8 @@ a {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
+  width: min(88%, 740px);
+  margin-inline: auto;
   gap: clamp(8px, 1vw, 12px);
 }
 
@@ -1345,5 +1351,119 @@ a {
 
   .building-home-project .building-chapter-spreads {
     gap: 12px;
+  }
+}
+
+.bien-picante-project .bien-picante-image {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.bien-picante-project .bien-picante-image img,
+.type-shit-project .type-shit-image img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(480px, 80vh);
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.type-shit-project .type-shit-image {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.bien-picante-project .project-gallery,
+.type-shit-project .project-gallery,
+.light-your-path-project .project-gallery,
+.feminine-is-power-project .project-gallery {
+  gap: clamp(3rem, 5vw, 4rem);
+}
+
+.bien-picante-project .project-gallery > img,
+.type-shit-project .project-gallery > img,
+.light-your-path-project .project-gallery > img,
+.feminine-is-power-project .project-gallery > img {
+  display: block;
+  width: min(72%, 1100px);
+  max-height: 80vh;
+  height: auto;
+  margin-inline: auto;
+}
+
+.bien-picante-project .bien-picante-flavor-showcase {
+  width: min(78%, 1100px);
+  margin-inline: auto;
+}
+
+.type-shit-project .type-shit-image-pair {
+  width: min(78%, 1100px);
+  margin-inline: auto;
+}
+
+.type-shit-project .project-gallery .type-shit-video-frame {
+  width: min(75%, 1100px);
+  max-height: 80vh;
+  margin-inline: auto;
+}
+
+.type-shit-project .project-gallery .type-shit-video {
+  max-height: 80vh;
+}
+
+.light-your-path-project .light-your-path-poster-gallery {
+  margin: 0 auto;
+}
+
+.rush-project .rush-poster {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.rush-project .rush-poster img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(500px, 80vh);
+  object-fit: contain;
+}
+
+@media (max-width: 700px) {
+  .building-home-project .building-home-cover-pair {
+    width: 100%;
+  }
+
+  .building-home-project .building-chapter-hero {
+    width: 100%;
+  }
+
+  .bien-picante-project .project-gallery > img,
+  .type-shit-project .project-gallery > img,
+  .light-your-path-project .project-gallery > img,
+  .feminine-is-power-project .project-gallery > img {
+    width: 100%;
+  }
+
+  .bien-picante-project .bien-picante-flavor-showcase,
+  .type-shit-project .type-shit-image-pair,
+  .type-shit-project .project-gallery .type-shit-video-frame,
+  .light-your-path-project .light-your-path-poster-gallery {
+    width: 100%;
+  }
+
+  .light-your-path-project .light-your-path-poster-gallery {
+    margin: 0 auto;
   }
 }
