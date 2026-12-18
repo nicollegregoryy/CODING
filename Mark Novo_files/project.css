@@ -1266,8 +1266,6 @@ a {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  width: min(88%, 740px);
-  margin-inline: auto;
   gap: clamp(8px, 1vw, 12px);
 }
 
@@ -1355,8 +1353,7 @@ a {
 }
 
 .bien-picante-project .bien-picante-image {
-  display: flex;
-  justify-content: center;
+  display: block;
   width: 100%;
   height: auto;
   min-height: 0;
@@ -1366,17 +1363,16 @@ a {
 .bien-picante-project .bien-picante-image img,
 .type-shit-project .type-shit-image img {
   display: block;
-  width: auto;
+  width: 100%;
   max-width: 100%;
   height: auto;
-  max-height: min(480px, 80vh);
-  margin-inline: auto;
+  max-height: none;
+  margin: 0;
   object-fit: contain;
 }
 
 .type-shit-project .type-shit-image {
-  display: flex;
-  justify-content: center;
+  display: block;
   width: 100%;
   height: auto;
   min-height: 0;
@@ -1425,26 +1421,7 @@ a {
   margin: 0 auto;
 }
 
-.rush-project .rush-poster {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-
-.rush-project .rush-poster img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: min(500px, 80vh);
-  object-fit: contain;
-}
-
 @media (max-width: 700px) {
-  .building-home-project .building-home-cover-pair {
-    width: 100%;
-  }
-
   .building-home-project .building-chapter-hero {
     width: 100%;
   }
