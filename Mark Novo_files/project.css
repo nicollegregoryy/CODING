@@ -404,6 +404,202 @@ a {
   height: auto;
 }
 
+.not-here-not-yet-project .nhny-intro {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: start;
+  padding: clamp(3rem, 8vw, 7rem) 0;
+  color: #000;
+}
+
+.not-here-not-yet-project .nhny-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 0 1.75rem;
+  color: #4c5773;
+  font-family: Inter, aktiv-grotesk, sans-serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.82;
+}
+
+.not-here-not-yet-project .nhny-title span {
+  display: block;
+  white-space: nowrap;
+}
+
+.not-here-not-yet-project .nhny-title span:nth-child(2) {
+  margin-left: 0.12em;
+}
+
+.not-here-not-yet-project .nhny-title span:nth-child(3) {
+  margin-left: 0.28em;
+}
+
+.not-here-not-yet-project .nhny-title span:nth-child(4) {
+  margin-left: 0.48em;
+}
+
+.not-here-not-yet-project .nhny-meta,
+.not-here-not-yet-project .nhny-description {
+  margin: 0;
+  font-size: clamp(0.85rem, 1.275vw, 1.0625rem);
+}
+
+.not-here-not-yet-project .nhny-meta + .nhny-meta {
+  margin-top: 1rem;
+}
+
+.not-here-not-yet-project .nhny-description {
+  margin-top: 1.5rem;
+}
+
+.not-here-not-yet-project .nhny-intro-media {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.not-here-not-yet-project .nhny-intro-video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.not-here-not-yet-project .nhny-media-toggle {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: #666;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.not-here-not-yet-project .nhny-media-toggle:focus-visible {
+  outline: 2px solid #4c5773;
+  outline-offset: 3px;
+}
+
+.not-here-not-yet-project .nhny-media-status {
+  margin: 0;
+  color: #666;
+  font-size: 0.8125rem;
+}
+
+.not-here-not-yet-project .nhny-packaging-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+}
+
+.not-here-not-yet-project .nhny-cd-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.not-here-not-yet-project .nhny-cd-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.not-here-not-yet-project .nhny-cd-orbit {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 63%;
+  width: 70%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.not-here-not-yet-project .nhny-cd-rotor {
+  position: absolute;
+  inset: 0;
+  animation: nhny-cd-rotation 9s linear infinite;
+}
+
+.not-here-not-yet-project .nhny-cd-rotor-paused {
+  animation-play-state: paused;
+}
+
+.not-here-not-yet-project .nhny-cd-disc {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 309.5%;
+  max-width: none;
+  height: auto;
+  transform: translate(-50.83%, -52.5%);
+}
+
+.not-here-not-yet-project .nhny-cd-sleeve {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: -40.4%;
+  width: 145.8%;
+  max-width: none;
+  height: auto;
+  transform: translateY(-54.2%);
+}
+
+.not-here-not-yet-project .nhny-poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  align-self: center;
+}
+
+.not-here-not-yet-project .nhny-cd-toggle:disabled {
+  cursor: default;
+}
+
+.not-here-not-yet-project .nhny-spotify-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+}
+
+.not-here-not-yet-project .nhny-spotify-showcase img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.not-here-not-yet-project .nhny-personal-photo {
+  margin: 0;
+}
+
+.not-here-not-yet-project .nhny-personal-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.not-here-not-yet-project .nhny-personal-photo figcaption {
+  margin-top: 0.625rem;
+  color: #555;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+@keyframes nhny-cd-rotation {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
 .type-shit-project .project-gallery .type-shit-video-frame {
   position: relative;
   width: 100%;
@@ -672,6 +868,19 @@ a {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .not-here-not-yet-project .nhny-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .not-here-not-yet-project .nhny-title {
+    font-size: clamp(3rem, 14vw, 5rem);
+  }
+
+  .not-here-not-yet-project .nhny-packaging-showcase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
   .light-your-path-project .light-your-path-intro {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -711,6 +920,10 @@ a {
 
   .bien-picante-project .bien-picante-flavor-button:hover .bien-picante-flavor-image {
     transform: none;
+  }
+
+  .not-here-not-yet-project .nhny-cd-rotor {
+    animation: none;
   }
 }
 

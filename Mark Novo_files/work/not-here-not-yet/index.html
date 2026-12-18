@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Not Here, Not Yet — Nicolle Gregory</title>
   <link rel="stylesheet" href="../../project.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap">
 </head>
 <body>
   <header class="site-header">
@@ -21,19 +24,50 @@
       </a>
     </nav>
   </header>
-  <main class="project">
+  <main class="project not-here-not-yet-project">
     <img class="project-hero" src="../../../Not%20Here%2C%20Not%20Yet/nhnythumbnail.jpg" alt="Not Here, Not Yet project artwork">
-    <section class="project-intro">
-      <h1 class="project-title">Not Here, Not Yet</h1>
-      <p class="project-description">Branding for a ramen shop in Hong Kong.<br><br>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+    <section class="project-intro nhny-intro">
+      <div class="nhny-copy">
+        <h1 class="nhny-title"><span>NOT</span><span>HERE</span><span>NOT</span><span>YET</span></h1>
+        <div class="nhny-details">
+          <p class="nhny-meta"><strong>PROGRAM:</strong><br>InDesign | Illustrator<br>Photoshop | After Effects</p>
+          <p class="nhny-meta"><strong>YEAR:</strong><br>2026</p>
+          <p class="nhny-description">This project presents the album as an evolving archive of identity. Fragmented, ambiguous, and never fully resolved. Through overlapping typography and textured compositions, it reflects a continuous journey of self-discovery that resists fixed definition. The album captures this state of becoming, and identity is constructed across emotional moments.</p>
+        </div>
+      </div>
+      <figure class="nhny-intro-media">
+        <video id="nhny-intro-video" class="nhny-intro-video" muted loop playsinline preload="metadata" aria-label="Not Here, Not Yet album animation">
+          <source src="../../../Not%20Here%2C%20Not%20Yet/NOT%20HER%20NOT%20YET_%20animation.mp4" type="video/mp4">
+        </video>
+        <button id="nhny-intro-toggle" class="nhny-media-toggle" type="button" aria-controls="nhny-intro-video">Play animation</button>
+        <p id="nhny-intro-status" class="nhny-media-status" role="status" aria-live="polite"></p>
+      </figure>
     </section>
     <div class="project-gallery">
-      <img src="../../project-images/chotto-menu-1-copy.webp" alt="Not Here, Not Yet menu design">
-      <img src="../../project-images/chotto-menu-2.webp" alt="Not Here, Not Yet menu design">
-      <img src="../../../Not%20Here%2C%20Not%20Yet/nhnythumbnail.jpg" alt="Not Here, Not Yet branding and business cards">
-      <img src="../../project-images/chotto-website-1.webp" alt="Not Here, Not Yet website design">
-      <img src="../../project-images/chotto-website-3.webp" alt="Not Here, Not Yet website design">
-      <img src="../../project-images/chotto-website-2.webp" alt="Not Here, Not Yet website design">
+      <section class="nhny-packaging-showcase" aria-label="Denim Eyes CD packaging and poster">
+        <div class="nhny-cd-column">
+          <div class="nhny-cd-stage" role="img" aria-label="Denim Eyes CD sleeve with a rotating disc">
+            <div class="nhny-cd-orbit">
+              <div id="nhny-cd-rotor" class="nhny-cd-rotor">
+                <img class="nhny-cd-disc" src="../../../Not%20Here%2C%20Not%20Yet/cd%20mockup.png" alt="">
+              </div>
+            </div>
+            <img class="nhny-cd-sleeve" src="../../../Not%20Here%2C%20Not%20Yet/denim%20eye%20single%20packaging.png" alt="">
+          </div>
+          <button id="nhny-cd-toggle" class="nhny-media-toggle nhny-cd-toggle" type="button" aria-controls="nhny-cd-rotor" aria-label="Toggle CD rotation" aria-pressed="false">Pause CD rotation</button>
+        </div>
+        <img class="nhny-poster" src="../../../Not%20Here%2C%20Not%20Yet/denimeyesposterfinal.png" alt="Denim Eyes album poster">
+      </section>
+      <img src="../../../Not%20Here%2C%20Not%20Yet/lyric%20spread%20mokcup%201.png" alt="Not Here, Not Yet lyric booklet spread mockup">
+      <img src="../../../Not%20Here%2C%20Not%20Yet/lyric%20spread%20mokcup%202.png" alt="Not Here, Not Yet lyric booklet spread mockup">
+      <section class="nhny-spotify-showcase" aria-label="Not Here, Not Yet Spotify mockups">
+        <img src="../../../Not%20Here%2C%20Not%20Yet/Cover%20Mockuo.jpg" alt="Not Here, Not Yet album cover mockup">
+        <img src="../../../Not%20Here%2C%20Not%20Yet/spotify.png" alt="Not Here, Not Yet Spotify mockup">
+      </section>
+      <figure class="nhny-personal-photo">
+        <img src="../../../Not%20Here%2C%20Not%20Yet/lucyandme-web.jpg" alt="Nicolle with Lucy">
+        <figcaption>Me with LUCY!</figcaption>
+      </figure>
     </div>
     <nav class="project-nav" aria-label="Project navigation">
       <a href="../type-shit/index.html"><span class="project-nav-label">Previous project</span><span class="project-nav-title">&larr; Type Shit</span></a>
@@ -51,5 +85,83 @@
     </nav>
     <p class="portfolio-copyright">© 2026 Nicolle Gregory</p>
   </footer>
+  <script>
+    (() => {
+      const video = document.getElementById("nhny-intro-video");
+      const toggle = document.getElementById("nhny-intro-toggle");
+      const status = document.getElementById("nhny-intro-status");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let manuallyPaused = false;
+
+      const updateToggle = () => {
+        const isPlaying = !video.paused && !video.ended;
+        toggle.textContent = isPlaying ? "Pause animation" : "Play animation";
+        toggle.setAttribute("aria-label", `${isPlaying ? "Pause" : "Play"} album animation`);
+      };
+
+      const playVideo = () => {
+        const playback = video.play();
+        if (playback) {
+          playback.catch((error) => {
+            if (error.name === "AbortError") return;
+            status.textContent = error.name === "NotAllowedError"
+              ? "Autoplay was blocked. Press Play animation to start it."
+              : "The album animation could not be played.";
+            if (error.name !== "NotAllowedError") console.error("Album animation playback failed.", error);
+            updateToggle();
+          });
+        }
+      };
+
+      toggle.addEventListener("click", () => {
+        if (video.paused || video.ended) {
+          manuallyPaused = false;
+          status.textContent = "";
+          playVideo();
+        } else {
+          manuallyPaused = true;
+          video.pause();
+        }
+      });
+      video.addEventListener("play", updateToggle);
+      video.addEventListener("pause", updateToggle);
+      reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches) {
+          video.pause();
+          status.textContent = "Animation paused because reduced motion is enabled.";
+        } else if (!manuallyPaused) {
+          status.textContent = "";
+          playVideo();
+        }
+      });
+
+      if (reducedMotion.matches) {
+        status.textContent = "Animation paused because reduced motion is enabled.";
+      } else {
+        playVideo();
+      }
+      updateToggle();
+
+      const cdToggle = document.getElementById("nhny-cd-toggle");
+      const cdRotor = document.getElementById("nhny-cd-rotor");
+      const syncCdMotion = () => {
+        const prefersReducedMotion = reducedMotion.matches;
+        const isPaused = prefersReducedMotion || cdRotor.classList.contains("nhny-cd-rotor-paused");
+        cdToggle.disabled = prefersReducedMotion;
+        cdToggle.setAttribute("aria-pressed", String(isPaused));
+        cdToggle.textContent = prefersReducedMotion
+          ? "Rotation disabled for reduced motion"
+          : isPaused ? "Resume CD rotation" : "Pause CD rotation";
+        cdRotor.classList.toggle("nhny-cd-rotor-paused", isPaused);
+      };
+
+      cdToggle.addEventListener("click", () => {
+        cdRotor.classList.toggle("nhny-cd-rotor-paused");
+        syncCdMotion();
+      });
+      reducedMotion.addEventListener("change", syncCdMotion);
+      syncCdMotion();
+    })();
+  </script>
 </body>
 </html>
