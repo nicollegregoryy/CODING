@@ -1212,3 +1212,138 @@ a {
     transition: none;
   }
 }
+
+.building-home-project .building-home-hero,
+.building-home-project .building-chapter-hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: initial;
+}
+
+.building-home-project .building-home-intro {
+  grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+}
+
+.building-home-project .building-home-title {
+  margin: 0 0 1.75rem;
+  color: #000;
+  font-size: clamp(2.75rem, 5.2vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.building-home-project .building-home-title span {
+  display: block;
+}
+
+.building-home-project .building-home-meta,
+.building-home-project .building-home-description {
+  margin: 0;
+  font-size: clamp(0.85rem, 1.275vw, 1.0625rem);
+}
+
+.building-home-project .building-home-meta + .building-home-meta {
+  margin-top: 1rem;
+}
+
+.building-home-project .building-home-description {
+  margin-top: 1.5rem;
+}
+
+.building-home-project .building-home-cover-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(8px, 1vw, 12px);
+}
+
+.building-home-project .building-home-cover-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.building-home-project .building-home-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(4.5rem, 6vw, 6rem);
+}
+
+.building-home-project .building-chapter {
+  display: grid;
+  gap: clamp(2.5rem, 4vw, 3.75rem);
+}
+
+.building-home-project .building-chapter-collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(16px, 1.5vw, 24px);
+  width: 78%;
+  margin-inline: auto;
+}
+
+.building-home-project .building-chapter-collage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.building-home-project .building-chapter-spreads {
+  display: grid;
+  gap: clamp(16px, 1.5vw, 24px);
+  align-content: center;
+}
+
+@media (max-width: 700px) {
+  .building-home-project .building-home-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    padding: 2.5rem 0;
+  }
+
+  .building-home-project .building-home-title {
+    font-size: clamp(2.5rem, 10vw, 3.8rem);
+  }
+
+  .building-home-project .building-home-cover-pair {
+    gap: 8px;
+  }
+
+  .building-home-project .building-home-gallery {
+    gap: 4.5rem;
+  }
+
+  .building-home-project .building-chapter {
+    gap: 2.5rem;
+  }
+
+  .building-home-project .building-chapter-collage {
+    width: 100%;
+    gap: 14px;
+  }
+
+  .building-home-project .building-chapter-spreads {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .building-home-project .building-chapter-collage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .building-home-project .building-chapter-spreads {
+    gap: 12px;
+  }
+}
