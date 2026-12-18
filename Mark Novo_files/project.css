@@ -412,6 +412,10 @@ a {
   color: #000;
 }
 
+.not-here-not-yet-project {
+  overflow-x: clip;
+}
+
 .not-here-not-yet-project .nhny-title {
   display: flex;
   flex-direction: column;
@@ -501,14 +505,14 @@ a {
   position: relative;
   width: 100%;
   aspect-ratio: 1;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .not-here-not-yet-project .nhny-cd-orbit {
   position: absolute;
   z-index: 0;
   top: 50%;
-  left: 63%;
+  left: 70.2%;
   width: 66%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
@@ -538,8 +542,8 @@ a {
   position: absolute;
   z-index: 1;
   top: 50%;
-  left: -40.4%;
-  width: 145.8%;
+  left: -50.6%;
+  width: 169.1%;
   max-width: none;
   height: auto;
   transform: translateY(-54.2%);
