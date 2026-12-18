@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bien Picante — Nicolle Gregory</title>
   <link rel="stylesheet" href="../../project.css">
+  <link rel="preload" as="image" href="../../../bien%20picante/flame%20fuego.jpg">
+  <link rel="preload" as="image" href="../../../bien%20picante/flame%20medio.jpg">
+  <link rel="preload" as="image" href="../../../bien%20picante/flame%20suave.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Knewave&display=swap">
@@ -34,6 +37,7 @@
           <p class="bien-picante-meta"><strong>YEAR:</strong><br>2025</p>
           <p class="bien-picante-description">Bien Picante was created to honor the vibrant relationship between Latin America and heat. A relationship shaped by ancestry and memory. Across Mexico, the Andes, the Caribbean, and Central America, chiles have been cultivated for thousands of years. They became the foundation for what the world now recognizes as Latin American spice culture: bold, expressive, and deeply tied to place.</p>
         </div>
+        <img class="bien-picante-sauce-packets" src="../../../bien%20picante/sauce%20packets.png" alt="Two Bien Picante sauce packet mockups">
       </div>
       <figure class="bien-picante-image">
         <img src="../../../bien%20picante/egg%20refine.jpeg" alt="Bien Picante project artwork">
@@ -42,7 +46,29 @@
     <div class="project-gallery">
       <img src="../../../bien%20picante/bien%20p%20sticker.jpg" alt="Bien Picante artwork">
       <img src="../../../bien%20picante/pamphlet.jpg" alt="Bien Picante artwork">
-      <img src="../../project-images/american-portraiture-4.webp" alt="Bien Picante artwork">
+      <section class="bien-picante-flavor-showcase" aria-label="Bien Picante flavor packaging">
+        <div class="bien-picante-flavor-grid">
+          <button class="bien-picante-flavor-button" type="button" data-flavor="Fuego" aria-label="Fuego sauce packet, skull side. Activate to show flame side." aria-pressed="false">
+            <span class="bien-picante-flavor-frame" aria-hidden="true">
+              <img class="bien-picante-flavor-image" src="../../../bien%20picante/skull%20fuego.jpg" alt="" width="1650" height="2550" data-side="skull">
+              <img class="bien-picante-flavor-image" src="../../../bien%20picante/flame%20fuego.jpg" alt="" width="1650" height="2550" data-side="flame">
+            </span>
+          </button>
+          <button class="bien-picante-flavor-button" type="button" data-flavor="Medio" aria-label="Medio sauce packet, skull side. Activate to show flame side." aria-pressed="false">
+            <span class="bien-picante-flavor-frame" aria-hidden="true">
+              <img class="bien-picante-flavor-image" src="../../../bien%20picante/skull%20medio.jpg" alt="" width="1650" height="2550" data-side="skull">
+              <img class="bien-picante-flavor-image" src="../../../bien%20picante/flame%20medio.jpg" alt="" width="1650" height="2550" data-side="flame">
+            </span>
+          </button>
+          <button class="bien-picante-flavor-button" type="button" data-flavor="Suave" aria-label="Suave sauce packet, skull side. Activate to show flame side." aria-pressed="false">
+            <span class="bien-picante-flavor-frame" aria-hidden="true">
+              <img class="bien-picante-flavor-image" src="../../../bien%20picante/skull%20suave.jpg" alt="" width="1650" height="2550" data-side="skull">
+              <img class="bien-picante-flavor-image" src="../../../bien%20picante/flame%20suave.jpg" alt="" width="1650" height="2550" data-side="flame">
+            </span>
+          </button>
+        </div>
+        <p class="bien-picante-flavor-instruction">Click to explore both sides.</p>
+      </section>
     </div>
     <nav class="project-nav" aria-label="Project navigation">
       <span></span>
@@ -60,5 +86,18 @@
     </nav>
     <p class="portfolio-copyright">© 2026 Nicolle Gregory</p>
   </footer>
+  <script>
+    document.querySelectorAll(".bien-picante-project .bien-picante-flavor-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const showingFlame = button.getAttribute("aria-pressed") !== "true";
+        const flavor = button.dataset.flavor;
+        const visibleSide = showingFlame ? "flame" : "skull";
+        const nextSide = showingFlame ? "skull" : "flame";
+
+        button.setAttribute("aria-pressed", String(showingFlame));
+        button.setAttribute("aria-label", `${flavor} sauce packet, ${visibleSide} side. Activate to show ${nextSide} side.`);
+      });
+    });
+  </script>
 </body>
 </html>
