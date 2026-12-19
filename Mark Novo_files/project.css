@@ -677,14 +677,27 @@ a {
 
 .project-nav {
   display: flex;
+  width: 100%;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 2rem;
   padding-top: 3rem;
 }
 
 .project-nav a {
-  max-width: 48%;
+  flex: 0 1 48%;
+  min-width: 0;
   text-decoration: none;
+}
+
+.project-nav-previous {
+  margin-right: auto;
+  text-align: left;
+}
+
+.project-nav-next {
+  margin-left: auto;
+  text-align: right;
 }
 
 .project-nav-label {
@@ -696,6 +709,8 @@ a {
 }
 
 .project-nav-title {
+  display: block;
+  overflow-wrap: anywhere;
   font-size: clamp(1.25rem, 2.5vw, 2rem);
 }
 
