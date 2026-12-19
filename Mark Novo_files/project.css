@@ -1041,58 +1041,101 @@ a {
 .rush-project .rush-cinematic-section {
   position: relative;
   width: 100vw;
-  height: 250vh;
   margin-left: calc(50% - 50vw);
-  background: linear-gradient(to bottom, #fff 0%, #080808 12%, #080808 88%, #fff 100%);
+  padding: 60vh 0 70vh;
+  background: linear-gradient(
+    to bottom,
+    #fff 0,
+    #fcfcfc 8vh,
+    #f4f4f4 16vh,
+    #e4e4e4 25vh,
+    #c5c5c5 36vh,
+    #999 47vh,
+    #666 55vh,
+    #303030 59vh,
+    #080808 60vh,
+    #080808 calc(100% - 60vh),
+    #303030 calc(100% - 55vh),
+    #666 calc(100% - 47vh),
+    #999 calc(100% - 36vh),
+    #c5c5c5 calc(100% - 25vh),
+    #e4e4e4 calc(100% - 16vh),
+    #f4f4f4 calc(100% - 8vh),
+    #fff 100%
+  );
 }
 
-.rush-project .rush-cinematic-sticky {
-  position: sticky;
-  top: 0;
-  display: grid;
-  width: 100%;
-  height: 100vh;
-  place-items: center;
-}
-
-.rush-project .rush-cinematic-canvas {
-  position: relative;
-  width: min(100vw, 177.7778vh, 1600px);
-  aspect-ratio: 16 / 9;
+.rush-project .rush-cinematic-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 1.8vh, 1.5rem);
+  width: min(82%, 1150px);
+  margin-inline: auto;
 }
 
 .rush-project .rush-still {
-  position: absolute;
+  position: relative;
   display: block;
+  max-width: 100%;
   height: auto;
-  max-width: none;
   opacity: 1;
   object-fit: contain;
   transform: none;
 }
 
-.rush-project .rush-still--01 { top: 8%; left: 4%; width: 18%; }
-.rush-project .rush-still--02 { top: 4%; left: 34%; width: 20%; }
-.rush-project .rush-still--03 { top: 9%; left: 74%; width: 17%; }
-.rush-project .rush-still--04 { top: 31%; left: 17%; width: 15%; }
-.rush-project .rush-still--05 { top: 29%; left: 52%; width: 19%; }
-.rush-project .rush-still--06 { top: 37%; left: 81%; width: 14%; }
-.rush-project .rush-still--07 { top: 65%; left: 5%; width: 18%; }
-.rush-project .rush-still--08 { top: 56%; left: 35%; width: 16%; }
-.rush-project .rush-still--09 { top: 57%; left: 62%; width: 16%; }
-.rush-project .rush-still--10 { top: 82%; left: 16%; width: 13%; }
-.rush-project .rush-still--11 { top: 78%; left: 43%; width: 20%; }
-.rush-project .rush-still--12 { top: 75%; left: 80%; width: 15%; }
+.rush-project .rush-still--01 { width: 34%; align-self: flex-start; margin-left: 2%; }
+.rush-project .rush-still--02 { width: 40%; align-self: flex-end; margin-right: 1%; }
+.rush-project .rush-still--03 { width: 30%; align-self: center; }
+.rush-project .rush-still--04 { width: 36%; align-self: flex-start; margin-left: 12%; }
+.rush-project .rush-still--05 { width: 32%; align-self: flex-end; margin-right: 8%; }
+.rush-project .rush-still--06 { width: 41%; align-self: flex-start; margin-left: 5%; }
+.rush-project .rush-still--07 { width: 29%; align-self: center; }
+.rush-project .rush-still--08 { width: 38%; align-self: flex-end; margin-right: 3%; }
+.rush-project .rush-still--09 { width: 28%; align-self: flex-start; }
+.rush-project .rush-still--10 { width: 35%; align-self: flex-end; margin-right: 12%; }
+.rush-project .rush-still--11 { width: 33%; align-self: center; }
+.rush-project .rush-still--12 { width: 40%; align-self: flex-start; margin-left: 7%; }
 
 .rush-project .rush-cinematic-section.is-enhanced .rush-still {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 650ms ease, transform 650ms ease;
+  transform: translateY(26px);
+  transition: opacity 800ms ease, transform 800ms ease;
 }
 
 .rush-project .rush-cinematic-section.is-enhanced .rush-still.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.rush-project .rush-lookbook {
+  width: min(80vw, 1200px);
+  margin-inline: auto;
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(2rem, 3vw, 3rem);
+  color: #000;
+  background: #fff;
+}
+
+.rush-project .rush-lookbook h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-weight: 500;
+  text-align: left;
+}
+
+.rush-project .rush-lookbook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.rush-project .rush-lookbook-grid a {
+  display: block;
+}
+
+.rush-project .rush-lookbook-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .rush-project .rush-watch {
@@ -1187,33 +1230,31 @@ a {
     justify-self: center;
   }
 
-  .rush-project .rush-cinematic-section {
-    height: 210vh;
+  .rush-project .rush-cinematic-gallery {
+    width: 94%;
   }
 
-  .rush-project .rush-cinematic-sticky {
-    position: relative;
-    height: 210vh;
+  .rush-project .rush-still--01 { width: 86%; align-self: flex-start; margin-left: 0; }
+  .rush-project .rush-still--02 { width: 88%; align-self: flex-end; margin-right: 0; }
+  .rush-project .rush-still--03 { width: 96%; align-self: center; }
+  .rush-project .rush-still--04 { width: 84%; align-self: flex-start; margin-left: 4%; }
+  .rush-project .rush-still--05 { width: 90%; align-self: flex-end; margin-right: 0; }
+  .rush-project .rush-still--06 { width: 86%; align-self: center; }
+  .rush-project .rush-still--07 { width: 88%; align-self: flex-start; margin-left: 0; }
+  .rush-project .rush-still--08 { width: 90%; align-self: flex-end; margin-right: 0; }
+  .rush-project .rush-still--09 { width: 96%; align-self: center; }
+  .rush-project .rush-still--10 { width: 84%; align-self: flex-start; margin-left: 4%; }
+  .rush-project .rush-still--11 { width: 90%; align-self: flex-end; margin-right: 0; }
+  .rush-project .rush-still--12 { width: 86%; align-self: center; }
+
+  .rush-project .rush-lookbook {
+    width: 100%;
+    padding: 2.5rem 0 1.5rem;
   }
 
-  .rush-project .rush-cinematic-canvas {
-    width: 100vw;
-    height: 210vh;
-    aspect-ratio: auto;
+  .rush-project .rush-lookbook-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  .rush-project .rush-still--01 { top: 2%; left: 3%; width: 45%; }
-  .rush-project .rush-still--02 { top: 9%; left: 51%; width: 44%; }
-  .rush-project .rush-still--03 { top: 18%; left: 22%; width: 54%; }
-  .rush-project .rush-still--04 { top: 27%; left: 1%; width: 46%; }
-  .rush-project .rush-still--05 { top: 36%; left: 52%; width: 44%; }
-  .rush-project .rush-still--06 { top: 45%; left: 24%; width: 52%; }
-  .rush-project .rush-still--07 { top: 54%; left: 3%; width: 46%; }
-  .rush-project .rush-still--08 { top: 63%; left: 51%; width: 45%; }
-  .rush-project .rush-still--09 { top: 72%; left: 22%; width: 55%; }
-  .rush-project .rush-still--10 { top: 81%; left: 1%; width: 47%; }
-  .rush-project .rush-still--11 { top: 89%; left: 52%; width: 44%; }
-  .rush-project .rush-still--12 { top: 94.5%; left: 24%; width: 48%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
