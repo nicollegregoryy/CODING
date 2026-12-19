@@ -1471,3 +1471,128 @@ a {
     margin: 0 auto;
   }
 }
+
+.feminine-is-power-project .feminine-is-power-intro {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: start;
+  padding: clamp(3rem, 8vw, 7rem) 0;
+  color: #000;
+}
+
+.feminine-is-power-project .feminine-is-power-title {
+  margin: 0 0 1.75rem;
+  font-family: "Orbitron", aktiv-grotesk, sans-serif;
+  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.feminine-is-power-project .feminine-is-power-meta,
+.feminine-is-power-project .feminine-is-power-description {
+  margin: 0;
+  font-size: clamp(0.85rem, 1.275vw, 1.0625rem);
+}
+
+.feminine-is-power-project .feminine-is-power-meta + .feminine-is-power-meta {
+  margin-top: 1rem;
+}
+
+.feminine-is-power-project .feminine-is-power-description {
+  margin-top: 1.5rem;
+}
+
+.feminine-is-power-project .feminine-is-power-figure-frame {
+  position: relative;
+  display: block;
+  width: 72%;
+  aspect-ratio: 5760 / 5640;
+  margin: clamp(25px, 3vw, 40px) auto 0;
+  overflow: hidden;
+}
+
+.feminine-is-power-project .feminine-is-power-figure {
+  position: absolute;
+  top: -42.55%;
+  left: -13.89%;
+  display: block;
+  width: 125%;
+  max-width: none;
+  height: auto;
+}
+
+.feminine-is-power-project .feminine-is-power-poster {
+  width: 100%;
+  margin: 0;
+}
+
+.feminine-is-power-project .feminine-is-power-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.feminine-is-power-project .feminine-is-power-video-frame {
+  width: min(72%, 1100px);
+  margin: 0 auto;
+}
+
+.feminine-is-power-project .feminine-is-power-video-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2304 / 1534;
+  overflow: hidden;
+}
+
+.feminine-is-power-project .feminine-is-power-video-viewport video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.feminine-is-power-project .feminine-is-power-video-toggle {
+  display: block;
+  margin: 0.75rem 0 0 auto;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.feminine-is-power-project .feminine-is-power-video-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.feminine-is-power-project .feminine-is-power-video-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 700px) {
+  .feminine-is-power-project .feminine-is-power-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    padding: 2.5rem 0;
+  }
+
+  .feminine-is-power-project .feminine-is-power-video-frame {
+    width: 100%;
+  }
+}

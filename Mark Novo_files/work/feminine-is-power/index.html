@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Feminine is Power — Nicolle Gregory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../project.css">
 </head>
 <body>
@@ -23,14 +26,35 @@
   </header>
   <main class="project feminine-is-power-project">
     <img class="project-hero" src="../../../Feminine%20is%20Power/feminie%20is%20power%20deck.jpg" alt="Feminine is Power editorial artwork">
-    <section class="project-intro">
-      <h1 class="project-title">Feminine is Power</h1>
-      <p class="project-description">Artwork for Australia's premier technology magazine.<br><br>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+    <section class="project-intro feminine-is-power-intro">
+      <div class="feminine-is-power-copy">
+        <h1 class="feminine-is-power-title">Feminine<br>Is Power</h1>
+        <div class="feminine-is-power-details">
+          <p class="feminine-is-power-meta"><strong>PROGRAM:</strong><br>InDesign | VideoStar | Photoshop</p>
+          <p class="feminine-is-power-meta"><strong>YEAR:</strong><br>2026</p>
+          <p class="feminine-is-power-description">Feminine Is Power is designed to evoke emotion, whether positive or negative. From empowering women and educating the public on human rights to challenging fragile perceptions of masculinity, the project confronts conventional ideas of feminine strength. Through the accessibility of digital media and social platforms, the installation extends beyond its physical presence, encouraging a broader audience to reconsider how femininity and power are perceived.</p>
+          <div class="feminine-is-power-figure-frame">
+            <img class="feminine-is-power-figure" src="../../../Feminine%20is%20Power/figure%20element.png" alt="" width="7200" height="10800">
+          </div>
+        </div>
+      </div>
+      <figure class="feminine-is-power-poster">
+        <img src="../../../Feminine%20is%20Power/fem%20is%20power%20final2.jpg" alt="Feminine Is Power vertical poster" width="1728" height="2592">
+      </figure>
     </section>
     <div class="project-gallery">
-      <img src="../../project-images/decoded-portrait.webp" alt="Feminine is Power editorial portrait artwork">
-      <img src="../../project-images/decoded-portrait-head.webp" alt="Feminine is Power editorial portrait artwork">
-      <img src="../../../Feminine%20is%20Power/feminie%20is%20power%20deck.jpg" alt="Feminine is Power portrait illustration with numbers">
+      <img src="../../../Feminine%20is%20Power/feminie%20is%20power%20mockup%202.jpg" alt="Feminine Is Power editorial mockup" width="4500" height="3000">
+      <img src="../../../Feminine%20is%20Power/mock%20up%201%20brown.jpg" alt="Feminine Is Power portrait mockup" width="7952" height="5304">
+      <img src="../../../Feminine%20is%20Power/feminie%20is%20power%20deck.jpg" alt="Feminine Is Power portrait illustration with numbers" width="4000" height="2668">
+      <figure class="feminine-is-power-video-frame">
+        <div class="feminine-is-power-video-viewport">
+          <video id="feminine-is-power-animation" autoplay muted loop playsinline preload="metadata" aria-label="Feminine Is Power animated mockup">
+            <source src="../../../Feminine%20is%20Power/pink%20animation%20mockup.mp4" type="video/mp4">
+          </video>
+        </div>
+        <button id="feminine-is-power-video-toggle" class="feminine-is-power-video-toggle" type="button" aria-controls="feminine-is-power-animation" aria-label="Pause animation">Pause animation</button>
+        <span id="feminine-is-power-video-status" class="feminine-is-power-video-status" role="status" aria-live="polite"></span>
+      </figure>
     </div>
     <nav class="project-nav" aria-label="Project navigation">
       <a href="../building-a-home-for-one/index.html"><span class="project-nav-label">Previous project</span><span class="project-nav-title">&larr; Building a Home for One</span></a>
@@ -38,6 +62,65 @@
       <span></span>
     </nav>
   </main>
+  <script>
+    (() => {
+      const video = document.getElementById("feminine-is-power-animation");
+      const toggle = document.getElementById("feminine-is-power-video-toggle");
+      const status = document.getElementById("feminine-is-power-video-status");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const updateToggle = () => {
+        const isPlaying = !video.paused && !video.ended;
+        toggle.textContent = isPlaying ? "Pause animation" : "Play animation";
+        toggle.setAttribute("aria-label", `${isPlaying ? "Pause" : "Play"} animation`);
+      };
+
+      const handlePlayFailure = (error) => {
+        updateToggle();
+        if (error.name === "NotAllowedError") {
+          status.textContent = "Autoplay was blocked. Press Play animation to start the video.";
+        } else if (error.name !== "AbortError") {
+          status.textContent = "The animation could not be played.";
+          console.error("Feminine Is Power animation playback failed.", error);
+        }
+      };
+
+      const playVideo = () => {
+        const playback = video.play();
+        if (playback) playback.catch(handlePlayFailure);
+      };
+
+      const syncMotionPreference = () => {
+        if (reducedMotion.matches) {
+          video.autoplay = false;
+          video.pause();
+          status.textContent = "Animation paused because reduced motion is enabled.";
+        } else {
+          video.autoplay = true;
+          status.textContent = "";
+          if (video.readyState >= HTMLMediaElement.HAVE_METADATA) playVideo();
+        }
+        updateToggle();
+      };
+
+      video.addEventListener("loadedmetadata", () => {
+        if (!reducedMotion.matches) playVideo();
+      }, { once: true });
+      video.addEventListener("play", updateToggle);
+      video.addEventListener("pause", updateToggle);
+      toggle.addEventListener("click", () => {
+        if (video.paused) {
+          status.textContent = "";
+          playVideo();
+        } else {
+          video.pause();
+          updateToggle();
+        }
+      });
+      reducedMotion.addEventListener("change", syncMotionPreference);
+      syncMotionPreference();
+    })();
+  </script>
   <footer class="portfolio-footer">
     <nav class="portfolio-footer-socials" aria-label="Social media links">
       <a class="portfolio-social-link" href="https://www.instagram.com/nicollegregory_" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="12 12 40 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M46.91,25.816c-0.073-1.597-0.326-2.687-0.697-3.641c-0.383-0.986-0.896-1.823-1.73-2.657c-0.834-0.834-1.67-1.347-2.657-1.73c-0.954-0.371-2.045-0.624-3.641-0.697C36.585,17.017,36.074,17,32,17s-4.585,0.017-6.184,0.09c-1.597,0.073-2.687,0.326-3.641,0.697c-0.986,0.383-1.823,0.896-2.657,1.73c-0.834,0.834-1.347,1.67-1.73,2.657c-0.371,0.954-0.624,2.045-0.697,3.641C17.017,27.415,17,27.926,17,32c0,4.074,0.017,4.585,0.09,6.184c0.073,1.597,0.326,2.687,0.697,3.641c0.383,0.986,0.896,1.823,1.73,2.657c0.834,0.834,1.67,1.347,2.657,1.73c0.954,0.371,2.045,0.624,3.641,0.697C27.415,46.983,27.926,47,32,47s4.585-0.017,6.184-0.09c1.597-0.073,2.687-0.326,3.641-0.697c0.986-0.383,1.823-0.896,2.657-1.73c0.834-0.834,1.347-1.67,1.73-2.657c0.371-0.954,0.624-2.045,0.697-3.641C46.983,36.585,47,36.074,47,32S46.983,27.415,46.91,25.816z M44.21,38.061c-0.067,1.462-0.311,2.257-0.516,2.785c-0.272,0.7-0.597,1.2-1.122,1.725c-0.525,0.525-1.025,0.85-1.725,1.122c-0.529,0.205-1.323,0.45-2.785,0.516c-1.581,0.072-2.056,0.087-6.061,0.087s-4.48-0.015-6.061-0.087c-1.462-0.067-2.257-0.311-2.785-0.516c-0.7-0.272-1.2-0.597-1.725-1.122c-0.525-0.525-0.85-1.025-1.122-1.725c-0.205-0.529-0.45-1.323-0.516-2.785c-0.072-1.582-0.087-2.056-0.087-6.061s-0.015-4.48,0.087-6.061c0.067-1.462,0.311-2.257,0.516-2.785c0.272-0.7,0.597-1.2,1.122-1.725c0.525-0.525,1.025-0.85,1.725-1.122c0.529-0.205,1.323-0.45,2.785-0.516c1.582-0.072,2.056-0.087,6.061-0.087s4.48,0.015,6.061,0.087c1.462,0.067,2.257,0.311,2.785,0.516c0.7,0.272,1.2,0.597,1.725,1.122c0.525,0.525,0.85,1.025,1.122,1.725c0.205,0.529,0.45,1.323,0.516,2.785c0.072,1.582,0.087,2.056,0.087,6.061S44.282,36.48,44.21,38.061z M32,24.297c-4.254,0-7.703,3.449-7.703,7.703c0,4.254,3.449,7.703,7.703,7.703c4.254,0,7.703-3.449,7.703-7.703C39.703,27.746,36.254,24.297,32,24.297z M32,37c-2.761,0-5-2.239-5-5c0-2.761,2.239-5,5-5s5,2.239,5,5C37,34.761,34.761,37,32,37z M40.007,22.193c-0.994,0-1.8,0.806-1.8,1.8c0,0.994,0.806,1.8,1.8,1.8c0.994,0,1.8-0.806,1.8-1.8C41.807,22.999,41.001,22.193,40.007,22.193z" /></svg></a>
